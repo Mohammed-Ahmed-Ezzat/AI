@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5"
+    />
+    <title>Artificial Intelligence Quiz</title>
+    <script>
+      (function () {
+        document.addEventListener("contextmenu", (e) => e.preventDefault());
+        document.addEventListener("keydown", function (e) {
+          const blocked = [
+            "F12",
+            "F1",
+            "F5",
+            "F6",
+            "F7",
+            "F8",
+            "F9",
+            "F10",
+            "F11",
+          ];
+          if (blocked.includes(e.key)) {
+            e.preventDefault();
+            return false;
+          }
+          if (
+            (e.ctrlKey || e.metaKey) &&
+            e.shiftKey &&
+            [
+              "I",
+              "i",
+              "J",
+              "j",
+              "C",
+              "c",
+              "K",
+              "k",
+              "R",
+              "r",
+              "E",
+              "e",
+            ].includes(e.key)
+          ) {
+            e.preventDefault();
+            return false;
+          }
+          if (
+            (e.ctrlKey || e.metaKey) &&
+            ["U", "u", "S", "s", "P", "p", "H", "h"].includes(e.key)
+          ) {
+            e.preventDefault();
+            return false;
+          }
+        });
+        document.addEventListener("dragstart", (e) => e.preventDefault());
+        console.log("Security: Source code inspection disabled.");
+      })();
+    </script>
+   
+    <style>
+      :root {
+        --primary: #108dbec5;
+        --primary-dark: #3ad5ed;
+        --primary-light: #8bd5fa;
+        --secondary: #28b3d9;
+        --accent: #31848f;
+        --accent2: #2182b6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --card-bg: #000000c3;
+        --light: #f1f5f9;
+        --gray: #426392;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --code-bg: #1e1e2e;
+        --code-border: #3ad5ed;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--darker) 0%,
+          var(--dark) 50%,
+          var(--card-bg) 100%
+        );
+        color: var(--light);
+        line-height: 1.5;
+        padding: 15px;
+        min-height: 100vh;
+        overscroll-behavior-x: none;
+      }
+      .bismillah {
+        text-align: center;
+        margin-bottom: 15px;
+        padding: 15px;
+        background: linear-gradient(
+          135deg,
+          rgba(12, 66, 100, 0) 0%,
+          rgba(19, 64, 119, 0) 100%
+        );
+        border-radius: 12px;
+        border: 1px solid rgba(92, 177, 246, 0.3);
+        color: var(--primary-light);
+        font-size: 1rem;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+      }
+      .container {
+        max-width: 100%;
+        margin: 0 auto;
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(92, 187, 246, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--secondary),
+          var(--accent),
+          var(--accent2)
+        );
+      }
+      header {
+        text-align: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+      }
+      h1 {
+        color: var(--light);
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      .subtitle {
+        color: var(--primary-light);
+        font-size: 0.9rem;
+      }
+      .model-selector-container {
+        margin: 0 auto 20px;
+        width: 100%;
+      }
+      .model-selector {
+        background: rgba(71, 85, 105, 0.3);
+        border-radius: 10px;
+        padding: 5px;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .model-btn {
+        padding: 8px 5px;
+        background: transparent;
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.7rem;
+        transition: all 0.3s ease;
+        border: none;
+        color: var(--primary-light);
+        flex: 1;
+        min-width: 70px;
+      }
+      .model-btn:hover {
+        background: rgba(92, 141, 246, 0.15);
+      }
+      .model-btn.active {
+        background: rgba(92, 133, 246, 0.4);
+        color: var(--light);
+        box-shadow: 0 2px 4px rgba(92, 151, 246, 0.3);
+      }
+      .quiz-info {
+        display: flex;
+        justify-content: space-between;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .auto-check-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: rgba(16, 120, 185, 0.15);
+        border-radius: 8px;
+        border: 1px solid rgba(16, 114, 185, 0.3);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--gray);
+        transition: 0.4s;
+        border-radius: 24px;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background-color: var(--success);
+      }
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+      .progress-indicator {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+      .progress-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #393939;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .progress-dot.current {
+        background: var(--primary);
+        transform: scale(1.2);
+      }
+      .progress-dot.answered {
+        background: var(--primary-light);
+      }
+      .progress-dot.checked.correct-answer {
+        background: var(--success);
+      }
+      .progress-dot.checked.wrong-answer {
+        background: var(--danger);
+      }
+      .question-container {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: rgba(30, 41, 59, 0.7);
+        border-radius: 10px;
+        border-left: 3px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+      .question-container.correct {
+        border-left-color: var(--success);
+        background: rgba(16, 185, 129, 0.05);
+      }
+      .question-container.incorrect {
+        border-left-color: var(--danger);
+        background: rgba(239, 68, 68, 0.05);
+      }
+      .question-number {
+        color: var(--primary-light);
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .copy-btn {
+        background: rgba(59, 130, 246, 0.15);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 4px;
+        padding: 2px 6px;
+        font-size: 0.6rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        width: auto !important;
+        max-width: 55px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+      .copy-btn:hover {
+        background: rgba(59, 130, 246, 0.25);
+        border-color: rgba(59, 130, 246, 0.5);
+        color: #bfdbfe;
+      }
+      .copy-btn.copied {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: rgba(16, 185, 129, 0.4);
+        color: #6ee7b7;
+      }
+      .question-text {
+        margin-bottom: 15px;
+        font-size: 1rem;
+        color: var(--light);
+        font-weight: 500;
+        white-space: pre-wrap;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .option {
+        padding: 12px 12px;
+        background: rgba(71, 85, 105, 0.7);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .option:hover {
+        background: rgba(92, 141, 246, 0.15);
+        border-color: rgba(92, 179, 246, 0.4);
+      }
+      .option.selected {
+        background: rgba(92, 133, 246, 0.25);
+        border-color: var(--primary);
+      }
+      .option.correct {
+        background: rgba(16, 185, 129, 0.25);
+        border-color: var(--success);
+      }
+      .option.incorrect {
+        background: rgba(239, 68, 68, 0.25);
+        border-color: var(--danger);
+      }
+      .option-number {
+        background: var(--gray);
+        color: var(--light);
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .option.selected .option-number {
+        background: var(--primary);
+      }
+      .option.correct .option-number {
+        background: var(--success);
+      }
+      .option.incorrect .option-number {
+        background: var(--danger);
+      }
+      .option-text {
+        flex: 1;
+      }
+      .check-answer-btn {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: var(--accent2);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        width: 100%;
+      }
+      .check-answer-btn:hover:not(:disabled) {
+        background: #1a569e;
+        transform: translateY(-1px);
+      }
+      .check-answer-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .feedback-container {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 8px;
+        animation: fadeIn 0.3s ease;
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .feedback-correct {
+        background: rgba(16, 185, 129, 0.15);
+        border-left: 3px solid var(--success);
+      }
+      .feedback-incorrect {
+        background: rgba(239, 68, 68, 0.15);
+        border-left: 3px solid var(--danger);
+      }
+      .feedback-pdf-id {
+        font-size: 0.7rem;
+        color: #888;
+      }
+      .feedback-source {
+        font-size: 0.7rem;
+        color: #6aa9ff;
+        margin-top: 3px;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .button-row {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+      }
+      button {
+        padding: 12px 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        flex: 1;
+      }
+      #prev-btn {
+        background: var(--gray);
+        color: var(--light);
+      }
+      #prev-btn:hover:not(:disabled) {
+        background: #4b5563;
+      }
+      #next-btn {
+        background: var(--primary);
+        color: white;
+      }
+      #next-btn:hover:not(:disabled) {
+        background: var(--primary-light);
+      }
+      #submit-btn {
+        background: var(--success);
+        color: white;
+        width: 100%;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .keyboard-hint {
+        text-align: center;
+        margin-top: 15px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.7rem;
+        padding: 8px;
+        background: rgba(0, 159, 255, 0.1);
+        border-radius: 8px;
+      }
+      .keyboard-hint span {
+        display: inline-block;
+        margin: 0 5px;
+        padding: 2px 8px;
+        background: rgba(0, 177, 255, 0.2);
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      .results {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: rgba(30, 41, 59, 0.7);
+        border-radius: 12px;
+        border-left: 3px solid var(--primary);
+      }
+      .results h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+      }
+      .score {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 700;
+        padding: 12px;
+        background: rgba(139, 92, 246, 0.1);
+        border-radius: 8px;
+      }
+      .incorrect-answers {
+        margin-top: 15px;
+      }
+      .incorrect-item {
+        margin-bottom: 15px;
+        padding: 12px;
+        background: rgba(239, 68, 68, 0.1);
+        border-radius: 8px;
+        border-left: 3px solid var(--danger);
+      }
+      .question-review {
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .your-answer {
+        color: var(--danger);
+        font-size: 0.85rem;
+      }
+      .correct-answer {
+        color: var(--success);
+        font-size: 0.85rem;
+      }
+      .restart-btn {
+        background: var(--primary);
+        color: white;
+        display: block;
+        margin: 20px auto 0;
+        padding: 12px 20px;
+        width: 100%;
+        max-width: 200px;
+        font-weight: 600;
+      }
+      .code-box, .diff-box {
+        background: var(--code-bg);
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: monospace;
+        font-size: 0.85rem;
+        margin-top: 10px;
+        border: 1px solid var(--code-border);
+        white-space: pre-wrap;
+        word-break: break-word;
+        line-height: 1.5;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+      }
+      .diff-box {
+        border-color: var(--code-border);
+      }
+      code, pre {
+        font-family: 'Courier New', monospace;
+      }
+      @media (max-width: 768px) {
+        .model-btn {
+          font-size: 0.6rem;
+          padding: 6px 3px;
+        }
+        .option {
+          padding: 10px;
+        }
+        .option-number {
+          width: 26px;
+          height: 26px;
+          font-size: 0.8rem;
+        }
+        .options {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 10px;
+        }
+        .container {
+          padding: 15px;
+        }
+        .quiz-info {
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+      }
+      @media (pointer: coarse) {
+        .keyboard-hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bismillah">
+      إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا
+      الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا
+    </div>
+    <div class="container">
+      <header>
+        <h1>🤖 Artificial Intelligence Quiz</h1>
+        <div class="subtitle">Prepared by: Mohamed Ahmed Ezzat</div>
+      </header>
+      <div class="model-selector-container">
+        <div class="model-selector">
+          <div class="model-btn active" data-model="ch1">📘 Chapter 1 (22)</div>
+          <div class="model-btn" data-model="ch2_4">📕 Chapters 2&4 (31)</div>
+          <div class="model-btn" data-model="ch5">📗 Chapter 5 (40)</div>
+          <div class="model-btn" data-model="ch6">📙 Chapter 6 (44)</div>
+          <div class="model-btn" data-model="mid2026">📘 Mid AI 2026 (10)</div>
+          <div class="model-btn" data-model="mid2">📘 Mid AI 2026 2 (10)</div>
+          <div class="model-btn" data-model="finalBank">🏆 Final Bank (37)</div>
+        </div>
+      </div>
+      <div class="quiz-info">
+        <div>📋 Total: <span id="total-questions">0</span></div>
+        <div>📍 Current: <span id="current-question">1</span></div>
+      </div>
+      <div class="auto-check-toggle">
+        <span>⚡ Auto Check Answer:</span
+        ><label class="toggle-switch"
+          ><input type="checkbox" id="auto-check-toggle" /><span
+            class="slider"
+          ></span></label
+        ><span id="auto-check-status">OFF</span>
+      </div>
+      <div class="progress-indicator" id="progress-indicator"></div>
+      <div id="quiz-container">
+        <div class="question-container">
+          <div class="question-number">
+            <span>❓ Question <span id="q-number">1</span>:</span>
+            <button class="copy-btn" id="copy-question-btn" title="Copy question and options">📋 Copy</button>
+          </div>
+          <div class="question-text" id="question-text"></div>
+          <div id="options-container"></div>
+          <button id="check-answer-btn" class="check-answer-btn">
+            ✓ Check Answer
+          </button>
+          <div id="feedback-container" class="feedback-container">
+            <div id="feedback-message"></div>
+            <div id="feedback-pdf-id" class="feedback-pdf-id"></div>
+            <div id="feedback-source" class="feedback-source"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="button-row">
+            <button id="prev-btn" disabled>◀ Previous</button
+            ><button id="next-btn">Next ▶</button>
+          </div>
+          <button id="submit-btn">✅ Submit Quiz</button>
+        </div>
+        <div class="keyboard-hint">
+          ⌨️ Keyboard: <span>← →</span> Arrows | <span>1-4</span> Select |
+          <span>C</span> Check | <span>Enter</span> Submit
+        </div>
+      </div>
+      <div id="results" class="results">
+        <h2>🏆 Quiz Results</h2>
+        <div class="score">
+          Your Score: <span id="score-value">0</span> /
+          <span id="total-score">0</span>
+        </div>
+        <div id="incorrect-answers" class="incorrect-answers"></div>
+        <button id="restart-btn" class="restart-btn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        // ==================== CHAPTER 1 (22 Questions) ====================
+        const chapter1Questions = [
+          { q: "......seeks to understand natural languages such as English, Arabic and others in order to teach the computer directly commands in that language", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Natural Languages Processing", pdfId: 1, source: "Final Bank" },
+          { q: "......means providing the computer with optical sensors that can identify the persons and forms in front of it.", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Image and pattern Processing", pdfId: 2, source: "Final Bank" },
+          { q: "......is a method to perform some operations on an image, in order to get an enhanced image or to extract some useful information from it.", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Image and pattern Processing", pdfId: 3, source: "Final Bank" },
+          { q: "......Providing the computer with an understanding of human speech by receiving sounds from outside, reassembling and recognizing them, then responding to them", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Voice Understanding", pdfId: 4, source: "Final Bank" },
+          { q: "......are programs that contain a huge amount of information owned by a human expert in a specific field of knowledge", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Expert Systems", pdfId: 5, source: "Final Bank" },
+          { q: "......is an electromechanical machine that receives commands from its computer and does certain tasks by giving the robot the ability to move around", opts: ["Robotic", "Machine Learning", "Neural Networks", "Computer Games"], ans: "Robotic", pdfId: 6, source: "Final Bank" },
+          { q: "A ......is a type of machine learning which models itself after the human brain. This creates an artificial neural network that via an algorithm allows the computer to learn by incorporating new data.", opts: ["Robotic", "Machine Learning", "Neural Networks", "Computer Games"], ans: "Neural Networks", pdfId: 7, source: "Final Bank" },
+          { q: "......is the ability to deal with non-numerical symbols in addition to numerical ones", opts: ["Symbolic Processing", "Knowledge Representation", "Inference Making", "Sufficient Solutions"], ans: "Symbolic Processing", pdfId: 8, source: "Final Bank" },
+          { q: "......is the ability of the program to devise possible solutions, especially for problems that traditional algorithms do not work to solve.", opts: ["Symbolic Processing", "Knowledge Representation", "Inference Making", "Sufficient Solutions"], ans: "Inference Making", pdfId: 9, source: "Final Bank" },
+          { q: "......is not optimal or exact solutions as in traditional programming methods", opts: ["Symbolic Processing", "Knowledge Representation", "Inference Making", "Sufficient Solutions"], ans: "Sufficient Solutions", pdfId: 10, source: "Final Bank" },
+          { q: "......divides the problem into partial problems or divide the goals into partial goals", opts: ["Meta Knowledge", "Knowledge representation languages", "Knowledge Searching", "Dynamic Knowledge"], ans: "Meta Knowledge", pdfId: 11, source: "Final Bank" },
+          { q: "......are the languages that are used to represent knowledge and the conclusion processes.", opts: ["Meta Knowledge", "Knowledge representation languages", "Knowledge Searching", "Dynamic Knowledge"], ans: "Knowledge representation languages", pdfId: 12, source: "Final Bank" },
+          { q: "......includes procedures that can provide the system with the ability to reach specific targets", opts: ["Meta Knowledge", "Knowledge representation languages", "Knowledge Searching", "Dynamic Knowledge"], ans: "Knowledge Searching", pdfId: 13, source: "Final Bank" },
+          { q: "......it is the ability of the system to deal with renewable or dynamic knowledge that changes over time.", opts: ["Meta Knowledge", "Knowledge representation languages", "Knowledge Searching", "Dynamic Knowledge"], ans: "Dynamic Knowledge", pdfId: 14, source: "Final Bank" },
+          { q: "......Used in building systems of expertise to combat International terrorism", opts: ["RITA programming language", "ROISE Language", "LISP", "PROLOG"], ans: "RITA programming language", pdfId: 15, source: "Final Bank" },
+          { q: "......Use in building systems of expertise for war planning", opts: ["RITA programming language", "ROISE Language", "LISP", "PROLOG"], ans: "ROISE Language", pdfId: 16, source: "Final Bank" },
+          { q: "......is the most common languages to build expert systems because of its potential to deal with other languages such as C", opts: ["RITA programming language", "ROISE Language", "LISP", "PROLOG"], ans: "LISP", pdfId: 17, source: "Final Bank" },
+          { q: "......is a logical language based on structure and branching and more widespread in Europe and Japan", opts: ["RITA programming language", "ROISE Language", "LISP", "PROLOG"], ans: "PROLOG", pdfId: 18, source: "Final Bank" },
+          { q: "What is the full form of 'AI'?", opts: ["Artificially Intelligent", "Artificial Intelligence", "Artificially Intelligence", "Advanced Intelligence"], ans: "Artificial Intelligence", pdfId: 19, source: "Final Bank" },
+          { q: "What is Artificial Intelligence?", opts: ["Artificial Intelligence is a field that aims to make humans more intelligent", "Artificial Intelligence is a field that aims to improve the security", "Artificial Intelligence is a field that aims to develop intelligent machines", "Artificial Intelligence is a field that aims to mine the data"], ans: "Artificial Intelligence is a field that aims to develop intelligent machines", pdfId: 20, source: "Final Bank" },
+          { q: "Which of the following is the branch of Artificial Intelligence?", opts: ["Machine Learning", "Cyber forensics", "Full-Stack Developer", "Network Design"], ans: "Machine Learning", pdfId: 21, source: "Final Bank" },
+          { q: "What is Artificial intelligence?", opts: ["Putting your intelligence into Computer", "Programming with your own intelligence", "Making a Machine intelligent", "Playing a Game"], ans: "Making a Machine intelligent", pdfId: 22, source: "Final Bank" }
+        ];
+
+        // Remove visible 'Final Bank' source labels for chapter 1 entries
+        chapter1Questions.forEach(q => {
+          if (q.source === "Final Bank") q.source = "";
+        });
+
+        // ==================== CHAPTERS 2&4 (31 Questions) ====================
+        const chapters4and5Questions = [
+          { q: "Image processing library mainly focused on computer vision with application in the features of 2D and 3D images", opts: ["Open CV", "Numpy and Scipy", "Scikit", "PIL"], ans: "Open CV", pdfId: 1, isCode: false, source: "Final Bank" },
+          { q: "provides lots of algorithms for image processing.", opts: ["Open CV", "Numpy and Scipy", "Scikit", "PIL"], ans: "Scikit", pdfId: 2, isCode: false, source: "Final Bank" },
+          { q: "for image manipulation and processing", opts: ["Open CV", "Numpy and Scipy", "Scikit", "PIL"], ans: "Numpy and Scipy", pdfId: 3, isCode: false, source: "Final Bank" },
+          { q: "perform basic operations on images like receive and resize", opts: ["Open CV", "Numpy and Scipy", "Scikit", "PIL"], ans: "PIL", pdfId: 4, isCode: false, source: "Final Bank" },
+          { q: "To open an image we use", opts: ["im=open('xxx.jph')", "im=open(xxx.jpg)", "im=image.open('xxx.jph')", "otherwise"], ans: "otherwise", pdfId: 5, isCode: false, source: "Final Bank" },
+          { q: "the output will be:", opts: ["mypic will be showed", "both will be showed", "bluredImage will be showed", "otherwise"], ans: "otherwise", pdfId: 6, isCode: true, codeContent: "from PIL import Image,ImageFilter\nim=Image.open('mypic.png')\nblurImage=im.filter(ImageFilter.BLUR)\nblurImage.save('bluredImage')\nblurImage.show()", source: "Final Bank" },
+          { q: "the output will be:", opts: ["mypic will be showed", "both will be showed", "bluredImage will be showed", "otherwise"], ans: "otherwise", pdfId: 7, isCode: true, codeContent: "from PIL import Image,ImageFilter\nim=Image.open('mypic.png')\nblurImage=im.filter(ImageFilter.boxBlur(5))\nblurImage.save('bluredImage.png')\nblurImage.show()", source: "Final Bank" },
+          { q: "the output will be:", opts: ["mypic will be showed", "both will be showed", "bluredImage will be showed", "otherwise"], ans: "bluredImage will be showed", pdfId: 8, isCode: true, codeContent: "from PIL import Image,ImageFilter\nim=Image.open('mypic.png')\nblurImage=im.filter(ImageFilter.GaussianBlur(5))\nblurImage.save('bluredImage.png')\nblurImage.show()", source: "Final Bank" },
+          { q: "the output will be:", opts: ["mypic will be showed", "both will be showed", "bluredImage will be showed", "otherwise"], ans: "otherwise", pdfId: 9, isCode: true, codeContent: "from PIL import Image\nim=Image.open('mypic.png')\nblurImage=im.filter(ImageFilter.GaussianBlur(5))\nblurImage.save('bluredImage.png')\nblurImage.show()", source: "Final Bank" },
+          { q: "to create a new image we write", opts: ["new_image=image.new('RGB',(300,500),'white')", "new_image=Image.new('rgb',300,500,'white')", "new_image=image.new('rgb',(300,500),'white')", "new_image=Image.new('RGB',(300,500),'white')"], ans: "new_image=Image.new('RGB',(300,500),'white')", pdfId: 10, isCode: true, codeContent: "new_image=Image.new('RGB',(300,500),'white')", source: "Final Bank" },
+          { q: "this code will draw...", opts: ["line", "triangle", "rectangle", "arc"], ans: "line", pdfId: 11, isCode: true, codeContent: "from PIL import Image,ImageDraw\nim=Image.new(mode='RGB',size=(500,300),color='white')\ndraw=ImageDraw.Draw(im)\ndraw.polygon(xy=((100,100),(200,200),(300,300)),fill=(255,0,0),outline=5)\nim.show()", source: "Final Bank" },
+          { q: "the output will be:", opts: ["mypic will be showed", "mypic(100,100) will be showed", "error", "otherwise"], ans: "error", pdfId: 12, isCode: true, codeContent: "from PIL import Image\nim=Image.open('mypic.png')\nim2=Image.open('mypic2.png')\nim_resized=im.resize(100,100)\nim2_resized=im2.resize(100,100)\nim_resized.show()", source: "Final Bank" },
+          { q: "To merge two pictures, they should be the same size", opts: ["true", "false"], ans: "true", pdfId: 13, isCode: false, source: "Final Bank" },
+          { q: "returns a dictionary holding data associated with the image", opts: ["Image.info", "Image.formate", "Image.thumbnails", "Image.convert"], ans: "Image.info", pdfId: 14, isCode: false, source: "Final Bank" },
+          { q: "we can change the size of image using", opts: ["Image.info", "Image.formate", "Image.thumbnails", "Image.convert"], ans: "Image.thumbnails", pdfId: 15, isCode: false, source: "Final Bank" },
+          { q: "used to get the file name or the path of the image", opts: ["Image.info", "Image.filename", "Image.thumbnails", "Image.convert"], ans: "Image.filename", pdfId: 16, isCode: false, source: "Final Bank" },
+          { q: "used to get pixel format used by the image.", opts: ["Image.mode", "Image.formate", "Image.thumbnails", "Image.convert"], ans: "Image.mode", pdfId: 17, isCode: false, source: "Final Bank" },
+          { q: "A consists of a device that contains several processors with several memories connected to each other in parallel", opts: ["neuron", "neural network", "nerve", "otherwise"], ans: "neural network", pdfId: 18, isCode: false, source: "Final Bank" },
+          { q: "A neural network consists of a device that contains ......with ......connected to each other in parallel", opts: ["several processors, several memories", "single processor, several memories", "several processors, single memory", "otherwise"], ans: "several processors, several memories", pdfId: 19, isCode: false, source: "Final Bank" },
+          { q: "is a massive processor distributed in parallel, and composed of simple processing units, which stores practical knowledge to make it available to the user by adjusting the weights.", opts: ["neuron", "neural network", "nerve", "otherwise"], ans: "neural network", pdfId: 20, isCode: false, source: "Final Bank" },
+          { q: "The artificial neural network consists of a neuron corresponding to", opts: ["the nucleus", "the axon", "the nerve endings", "otherwise"], ans: "the nucleus", pdfId: 21, isCode: false, source: "Final Bank" },
+          { q: "The neural network contains ......layer of input units, but it may contain ......of processing layers", opts: ["one, one", "more than one layer, more than one layer", "more than one layer, one", "otherwise"], ans: "otherwise", pdfId: 22, isCode: false, source: "Final Bank" },
+          { q: "All of them are applications neural networks except......", opts: ["Recognize sounds", "Pattern recognition", "image recognition", "otherwise"], ans: "otherwise", pdfId: 23, isCode: false, source: "Final Bank" },
+          { q: "In this method, the training class consists of two pairs of vectors, the input vector which is the input values of the network, and the output vector which is the values the network outputs.", opts: ["Supervised Learning", "Unsupervised Learning", "all of them", "none of them"], ans: "Supervised Learning", pdfId: 24, isCode: false, source: "Final Bank" },
+          { q: "In this method the training class is an input vector only without displaying the output to the network where the network can modify the weights of its correlations from the stored examples", opts: ["Supervised Learning", "Unsupervised Learning", "all of them", "none of them"], ans: "Unsupervised Learning", pdfId: 25, isCode: false, source: "Final Bank" },
+          { q: "The...... have a hidden layer between the input and output layers in addition to two weights matrixes to link this layer with the input and output layers", opts: ["single layer", "multi layer", "auto layer", "otherwise"], ans: "multi layer", pdfId: 26, isCode: false, source: "Final Bank" },
+          { q: "the ...... consists of the input and output layers in addition to the weights matrix that connects these two layers", opts: ["single layer", "multi layer", "auto layer", "otherwise"], ans: "single layer", pdfId: 27, isCode: false, source: "Final Bank" },
+          { q: "is the stage of adjusting the weights until we reach weights capable of giving correct answers.", opts: ["Learning Stage", "Test Stage", "Transformation", "Weighted Sum"], ans: "Learning Stage", pdfId: 28, isCode: false, source: "Final Bank" },
+          { q: "is the process of adding the product of the weights to the inputs of the preceding layer", opts: ["Learning Stage", "Test Stage", "Transformation", "Weighted Sum"], ans: "Weighted Sum", pdfId: 29, isCode: false, source: "Final Bank" },
+          { q: "In ...... the result of the addition process is converted to one of the values that are supposed to be among the desired network outputs.", opts: ["Learning Stage", "Test Stage", "Transformation", "Weighted Sum"], ans: "Transformation", pdfId: 30, isCode: false, source: "Final Bank" },
+          { q: "In this stage, the network output is compared to the correct output by subtracting the target and the output from the network output.", opts: ["Weights adjustments", "Test Stage", "Transformation", "Weighted Sum"], ans: "Weights adjustments", pdfId: 31, isCode: false, source: "Final Bank" }
+        ];
+
+        // Remove visible 'Final Bank' source labels for chapters 2&4 entries
+        chapters4and5Questions.forEach(q => {
+          if (q.source === "Final Bank") q.source = "";
+        });
+
+        // ==================== CHAPTER 5 (40 Questions with English Sources) ====================
+        const chapter5Questions = [
+          { q: "It involves designing algorithms that enable computers to learn from past experiences and use that learning to understand new data as it arises.", opts: ["Data Mining", "Machine Learning", "Statistics", "Knowledge Engineering"], ans: "Machine Learning", pdfId: 1, source: "p.2 - Introduction" },
+          { q: "The primary task of machine learning is to:", opts: ["Design hardware for data storage", "Extract valuable information from training data and build a predictive model", "Replace human decision-making entirely", "Create new programming languages"], ans: "Extract valuable information from training data and build a predictive model", pdfId: 2, source: "p.2 - Introduction" },
+          { q: "We can say that a computer program has learned when it:", opts: ["Is connected to the internet", "Can perform specific tasks by utilizing past experience", "Has more than 1 TB of storage", "Can execute programs without errors"], ans: "Can perform specific tasks by utilizing past experience", pdfId: 3, source: "p.2 - Introduction" },
+          { q: "Which field is described as the foundation of data mining and machine learning algorithms?", opts: ["Artificial Intelligence", "Computer Vision", "Statistics", "Networking"], ans: "Statistics", pdfId: 4, source: "p.3-4 - Difference between ML, Data Mining & Statistics" },
+          { q: "Data mining utilizes the power of which two fields to analyze massive datasets and identify patterns?", opts: ["Robotics and AI", "Machine Learning and Statistics", "NLP and Computer Vision", "Deep Learning and Cloud Computing"], ans: "Machine Learning and Statistics", pdfId: 5, source: "p.4 - Difference between ML, Data Mining & Statistics" },
+          { q: "Statistics is best described as the study of:", opts: ["Building neural networks", "Collecting, analyzing, and interpreting data to draw conclusions and predict the future", "Designing computer hardware", "Writing machine learning algorithms"], ans: "Collecting, analyzing, and interpreting data to draw conclusions and predict the future", pdfId: 6, source: "p.4 - Difference between ML, Data Mining & Statistics" },
+          { q: "Machine learning is primarily a branch of which broader field?", opts: ["Networking", "Database Management", "Data Science", "Robotics"], ans: "Data Science", pdfId: 7, source: "p.4 - Difference between ML, Data Mining & Statistics" },
+          { q: "Data mining, statistics, and machine learning are all considered:", opts: ["Hardware-driven tools", "Data-driven approaches that help organizations make better decisions", "Programming paradigms", "Network security protocols"], ans: "Data-driven approaches that help organizations make better decisions", pdfId: 8, source: "p.3 - Difference between ML, Data Mining & Statistics" },
+          { q: "Which of the following groups represents applications that use machine learning?", opts: ["Blockchain, Cloud Computing, DevOps", "Medical devices, Security, Commercial devices, NLP, Search engines", "Spreadsheets, Databases, Word processors", "Operating systems, Compilers, Assemblers"], ans: "Medical devices, Security, Commercial devices, NLP, Search engines", pdfId: 9, source: "p.5 - Applications that use Machine Learning" },
+          { q: "Which of the following is listed as a machine learning application related to life sciences?", opts: ["Robot locomotion", "Bioinformatics, chemical informatics, and DNA sequencing", "Search engine ranking", "Facial recognition"], ans: "Bioinformatics, chemical informatics, and DNA sequencing", pdfId: 10, source: "p.5 - Applications that use Machine Learning" },
+          { q: "Which of the following is NOT listed as a machine learning application?", opts: ["Speech recognition", "Handwriting recognition", "Blockchain mining", "Object recognition"], ans: "Blockchain mining", pdfId: 11, source: "p.6 - Applications that use Machine Learning" },
+          { q: "Robot locomotion is listed under which category of machine learning applications?", opts: ["Medical and diagnostic devices", "Natural language processing", "Computer vision and robotics", "Security and protection fields"], ans: "Computer vision and robotics", pdfId: 12, source: "p.6 - Applications that use Machine Learning" },
+          { q: "Which pair of applications both appear in the machine learning application list?", opts: ["Blockchain and IoT", "Computer vision and handwriting recognition", "Cloud storage and virtual reality", "Quantum computing and augmented reality"], ans: "Computer vision and handwriting recognition", pdfId: 13, source: "p.5-6 - Applications that use Machine Learning" },
+          { q: "Which factor has most contributed to the growth of machine learning in the era of big data?", opts: ["Reduction in internet speed", "Increased storage capacity, availability, and affordability of devices", "Fewer programming languages", "Decrease in computing power"], ans: "Increased storage capacity, availability, and affordability of devices", pdfId: 14, source: "p.7 - Importance of Machine Learning" },
+          { q: "Machine learning allows for faster and more accurate results, which enables:", opts: ["Fewer models to be tested", "The production of high-value predictions", "Manual data entry to be eliminated", "Network bandwidth to increase"], ans: "The production of high-value predictions", pdfId: 15, source: "p.7 - Importance of Machine Learning" },
+          { q: "Which statement about machine learning's importance is TRUE according to the lecture?", opts: ["Thousands of models can be generated in more time", "Behavioral prediction and pattern recognition are achieved with greater efficiency", "It reduces the amount of data needed for analysis", "It requires slower computers to work correctly"], ans: "Behavioral prediction and pattern recognition are achieved with greater efficiency", pdfId: 16, source: "p.7 - Importance of Machine Learning" },
+          { q: "The availability of powerful and fast computers capable of processing massive amounts of data is important to machine learning because:", opts: ["They reduce the need for algorithms", "They enable faster, more accurate results and high-value predictions", "They eliminate the need for training data", "They replace the role of the machine learning model"], ans: "They enable faster, more accurate results and high-value predictions", pdfId: 17, source: "p.7 - Importance of Machine Learning" },
+          { q: "Which company is mentioned as using machine learning to predict customer needs?", opts: ["Google", "Facebook", "Amazon", "Microsoft"], ans: "Amazon", pdfId: 18, source: "p.8 - Examples of Machine Learning Applications" },
+          { q: "Which company is mentioned as using machine learning for facial recognition?", opts: ["Amazon", "Google", "Apple", "Facebook"], ans: "Facebook", pdfId: 19, source: "p.8 - Examples of Machine Learning Applications" },
+          { q: "Google uses machine learning to control which of the following?", opts: ["Social media feeds", "Self-driving cars", "Medical diagnostic devices", "Search algorithm ranking only"], ans: "Self-driving cars", pdfId: 20, source: "p.8 - Examples of Machine Learning Applications" },
+          { q: "Machine learning tasks are typically classified into how many main categories?", opts: ["One", "Two", "Four", "three"], ans: "three", pdfId: 21, source: "p.9 - Types of Machine Learning" },
+          { q: "In supervised learning, training data consists of:", opts: ["Unlabeled input data only", "Examples of inputs and their corresponding outputs (labeled data)", "Random unstructured data", "Data clusters without classification"], ans: "Examples of inputs and their corresponding outputs (labeled data)", pdfId: 22, source: "p.10 - Machine Learning Classifications" },
+          { q: "Unsupervised learning attempts to:", opts: ["Use labeled data to predict outputs", "Infer the structure of unlabeled data and discover hidden patterns", "Apply regression to continuous variables", "Build a decision tree from training examples"], ans: "Infer the structure of unlabeled data and discover hidden patterns", pdfId: 23, source: "p.10 - Machine Learning Classifications" },
+          { q: "Which type of supervised learning is used to predict continuous quantities such as temperature?", opts: ["Clustering", "Classification", "Regression", "Association"], ans: "Regression", pdfId: 24, source: "p.11 - Types of Supervised Learning" },
+          { q: "Classification in supervised learning is used to predict:", opts: ["Continuous numerical values such as temperature", "Categories such as colors, animal types, and fruit types", "Hidden patterns without labels", "Cluster centroids"], ans: "Categories such as colors, animal types, and fruit types", pdfId: 25, source: "p.11 - Types of Supervised Learning" },
+          { q: "In unsupervised learning, the test sample is classified based on:", opts: ["A predefined label assigned by a human", "The regression line equation", "Its proximity to or distance from clusters", "The cost function value"], ans: "Its proximity to or distance from clusters", pdfId: 26, source: "p.13 - Unsupervised Learning" },
+          { q: "Which of the following correctly maps machine learning types to their sub-types?", opts: ["Supervised → Clustering / Unsupervised → Regression", "Supervised → Classification & Regression / Unsupervised → Clustering", "Supervised → Clustering / Unsupervised → Classification", "Supervised → Association / Unsupervised → Regression"], ans: "Supervised → Classification & Regression / Unsupervised → Clustering", pdfId: 27, source: "p.15 - Machine Learning Classifications" },
+          { q: "Unsupervised learning develops a predictive model based on:", opts: ["Both input and output data", "Input data only", "Output data only", "Labeled datasets"], ans: "Input data only", pdfId: 28, source: "p.15 - Machine Learning Classifications" },
+          { q: "Which of the following is an unsupervised learning algorithm?", opts: ["SVM (Support Vector Machine)", "Naive-Bayes", "K-means", "Logistic Regression"], ans: "K-means", pdfId: 29, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Which of the following belongs to supervised learning for categorical (classification) tasks?", opts: ["K-means", "PCA", "Apriori", "KNN (K-Nearest Neighbors)"], ans: "KNN (K-Nearest Neighbors)", pdfId: 30, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "SVD and PCA are examples of which category of unsupervised algorithms?", opts: ["Association Analysis", "Clustering and Dimensionality Reduction", "Hidden Markov Models", "Regression algorithms"], ans: "Clustering and Dimensionality Reduction", pdfId: 31, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Apriori and FP-Growth are algorithms used in:", opts: ["Classification tasks", "Linear Regression", "Association Analysis (unsupervised)", "Neural network training"], ans: "Association Analysis (unsupervised)", pdfId: 32, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Which supervised learning algorithms are designed for continuous (regression) output?", opts: ["KNN and SVM", "Linear Regression, Polynomial Regression, Decision Trees, and Random Forests", "K-means and PCA", "Apriori and FP-Growth"], ans: "Linear Regression, Polynomial Regression, Decision Trees, and Random Forests", pdfId: 33, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Hidden Markov Model is classified under which category of machine learning algorithms?", opts: ["Supervised - Regression", "Supervised - Classification", "Unsupervised", "Reinforcement Learning"], ans: "Unsupervised", pdfId: 34, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Which of the following lists contains ONLY supervised classification algorithms?", opts: ["K-means, SVD, PCA", "Apriori, FP-Growth, Hidden Markov", "KNN, Logistic Regression, Naive-Bayes, SVM", "Linear Regression, Polynomial Regression, Random Forests"], ans: "KNN, Logistic Regression, Naive-Bayes, SVM", pdfId: 35, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "Random Forests is categorized under which type of supervised learning output?", opts: ["Categorical (Classification)", "Continuous (Regression)", "Unsupervised clustering", "Association analysis"], ans: "Continuous (Regression)", pdfId: 36, source: "p.16 - Algorithms of Machine Learning" },
+          { q: "A doctor builds a system that predicts whether a tumor is malignant or benign based on historical patient records. Which ML type is this?", opts: ["Unsupervised Learning - Clustering", "Supervised Learning - Classification", "Supervised Learning - Regression", "Unsupervised Learning - Association"], ans: "Supervised Learning - Classification", pdfId: 37, source: "p.11 - Types of Supervised Learning" },
+          { q: "A system is trained to predict house prices based on historical sale data. Which ML type is most appropriate?", opts: ["Unsupervised Learning - Clustering", "Supervised Learning - Classification", "Supervised Learning - Regression", "Association Analysis"], ans: "Supervised Learning - Regression", pdfId: 38, source: "p.11 - Types of Supervised Learning" },
+          { q: "A retail store wants to group customers by purchasing behavior without any predefined categories. Which approach should it use?", opts: ["Supervised Learning - Regression", "Supervised Learning - Classification", "Unsupervised Learning - Clustering", "Supervised Learning - Decision Trees"], ans: "Unsupervised Learning - Clustering", pdfId: 39, source: "p.13 - Unsupervised Learning" },
+          { q: "An email system automatically sorts incoming messages into Spam or Not Spam. Which ML approach does this represent?", opts: ["Unsupervised Learning", "Supervised Learning - Regression", "Supervised Learning - Classification", "Association Analysis"], ans: "Supervised Learning - Classification", pdfId: 40, source: "p.11 - Types of Supervised Learning" }
+        ];
+
+        // ==================== CHAPTER 6 (43 Questions - Regression) ====================
+        const chapter6Questions = [
+          { q: "It is a type of machine learning used to identify and understand the relationship between two or more variables.", opts: ["Classification", "Clustering", "Regression", "Association"], ans: "Regression", source: "p.2 – Introduction" },
+          { q: "Regression typically learns from ________ data.", opts: ["Categorical", "Boolean", "Textual", "Numerical and continuous"], ans: "Numerical and continuous", source: "p.2 – Introduction" },
+          { q: "'I have relevant data and I want to determine new data values' — this statement describes:", opts: ["Classification", "Clustering", "Regression", "Association"], ans: "Regression", source: "p.2 – Introduction" },
+          { q: "It is a statistical method used to estimate the relationship between a dependent variable and one or more independent variables.", opts: ["Classification", "Clustering", "Dimensionality Reduction", "Regression Analysis"], ans: "Regression Analysis", source: "p.3 – Regression Analysis" },
+          { q: "In regression analysis, the variable being predicted is called the:", opts: ["Predictor", "Feature", "Dependent variable (target)", "Independent variable"], ans: "Dependent variable (target)", source: "p.3 – Regression Analysis" },
+          { q: "In regression analysis, the input variables used to make predictions are called:", opts: ["Targets", "Dependent variables", "Outputs", "Independent variables (predictors)"], ans: "Independent variables (predictors)", source: "p.3 – Regression Analysis" },
+          { q: "Regression analysis is commonly used to:", opts: ["Group unlabeled data", "Build association rules", "Detect fraud only", "Forecast trends and predict continuous values"], ans: "Forecast trends and predict continuous values", source: "p.3 – Regression Analysis" },
+          { q: "The best-fit line in linear regression is expressed as:", opts: ["Y = a / bX", "Y = b + aX²", "Y = bX + a", "Y = aX - b"], ans: "Y = bX + a", source: "p.4 – The Linear Regression" },
+          { q: "In the linear regression equation Y = bX + a, 'b' represents the:", opts: ["Y-intercept", "Cost function", "Dependent variable", "Slope"], ans: "Slope", source: "p.5 – Linear Regression Equation" },
+          { q: "In the linear regression equation Y = bX + a, 'a' represents the:", opts: ["Slope", "Independent variable", "Y-intercept", "Prediction error"], ans: "Y-intercept", source: "p.5 – Linear Regression Equation" },
+          { q: "In linear regression, X is the ________ variable.", opts: ["Dependent", "Output", "Target", "Independent"], ans: "Independent", source: "p.6 – The Linear Regression" },
+          { q: "In linear regression, Y is the ________ variable.", opts: ["Independent", "Dependent", "Input", "Feature"], ans: "Dependent", source: "p.6 – The Linear Regression" },
+          { q: "The best-fit line is found by ________ the sum of squared differences between data points and the regression line.", opts: ["Maximizing", "Averaging", "Ignoring", "Minimizing"], ans: "Minimizing", source: "p.6 – The Linear Regression" },
+          { q: "In the regression notation table, h(x) represents the:", opts: ["Cost (error) value", "Number of rows", "Number of features", "Expected (predicted) value"], ans: "Expected (predicted) value", source: "p.7 – Linear Regression Equation" },
+          { q: "In the regression notation table, Cost J represents the:", opts: ["Number of features", "Slope coefficient", "Error value", "Predicted output"], ans: "Error value", source: "p.7 – Linear Regression Equation" },
+          { q: "In regression notation, Theta (θ) represents the:", opts: ["Number of training rows", "Expected output", "Coefficients of X", "Number of features"], ans: "Coefficients of X", source: "p.7 – Linear Regression Equation" },
+          { q: "In regression notation, 'm' refers to the number of:", opts: ["Features", "Predicted values", "Slope coefficients", "Rows (training examples)"], ans: "Rows (training examples)", source: "p.7 – Linear Regression Equation" },
+          { q: "In regression notation, 'n' refers to the number of:", opts: ["Training examples", "Features", "Predicted values", "Errors"], ans: "Features", source: "p.7 – Linear Regression Equation" },
+          { q: "The hypothesis function in simple linear regression is:", opts: ["h(x) = θ₀ · θ₁ · x", "h(x) = θ₁ / θ₀ + x", "h(x) = θ₀ - θ₁x", "h(x) = θ₀ + θ₁x"], ans: "h(x) = θ₀ + θ₁x", source: "p.8 – Linear Regression Equation" },
+          { q: "The cost function formula used in linear regression is:", opts: ["J = (1/m) · Σ(h(x) + y)", "J = (1/2m) · Σ(h(x) - y)²", "J = Σ(h(x) · y)²", "J = (1/m) · Σ(h(x) - y)"], ans: "J = (1/2m) · Σ(h(x) - y)²", source: "p.8 – Linear Regression Equation" },
+          { q: "The goal of the cost function J(θ₀, θ₁) is to:", opts: ["Maximize the error between h(x) and y", "Maximize the number of training examples", "Find the steepest slope", "Minimize J(θ₀, θ₁)"], ans: "Minimize J(θ₀, θ₁)", source: "p.8 – Linear Regression Equation" },
+          { q: "In the cost function, the term (h(x) - y) represents:", opts: ["The slope of the line", "The difference between the predicted value and the true value", "The y-intercept", "The number of features"], ans: "The difference between the predicted value and the true value", source: "p.8 – Linear Regression Equation" },
+          { q: "In linear regression, the regression line is used to predict the value of Y for:", opts: ["Only the training data points", "Any possible value of X", "The mean of X only", "Negative values of X only"], ans: "Any possible value of X", source: "p.9-10 – The Linear Regression" },
+          { q: "In the weight/height regression example, the independent variable X is:", opts: ["Weight (kg)", "Age (years)", "Height (cm)", "BMI"], ans: "Height (cm)", source: "p.9-10 – The Linear Regression" },
+          { q: "The perpendicular lines from data points to the regression line represent the:", opts: ["Slope values", "Prediction errors", "Y-intercept", "Training labels"], ans: "Prediction errors", source: "p.15 – Simple Linear Regression" },
+          { q: "The two types of linear regression are:", opts: ["Supervised and Unsupervised", "Linear and Polynomial", "Simple and Multiple", "Classification and Regression"], ans: "Simple and Multiple", source: "p.11 – Types of Linear Regression" },
+          { q: "Simple linear regression is characterized by having a single:", opts: ["Dependent variable", "Cost function", "Training example", "Independent variable"], ans: "Independent variable", source: "p.12 – Simple Linear Regression" },
+          { q: "In simple linear regression, values of the ________ variable are predicted based on the ________ variable.", opts: ["Independent / Dependent", "Output / Feature", "Dependent / Independent", "Target / Label"], ans: "Dependent / Independent", source: "p.12 – Simple Linear Regression" },
+          { q: "To perform regression in Excel, the Data Analysis tool is found under the ________ tab.", opts: ["Insert", "Formulas", "Home", "Data"], ans: "Data", source: "p.23 – Example (Excel)" },
+          { q: "In the Excel regression output, the intercept value 'a' is found in the ________ row of the Coefficients column.", opts: ["X Variable", "Residual", "R Square", "Intercept"], ans: "Intercept", source: "p.25 – Example (Excel)" },
+          { q: "In the Excel regression summary, the values of 'a' (intercept) and 'b' (slope) are found in the:", opts: ["ANOVA section", "Residuals section", "Coefficients column", "Regression Statistics section"], ans: "Coefficients column", source: "p.25 – Example (Excel)" },
+          { q: "To add a trendline to a scatter plot in Excel, you should:", opts: ["Insert then Chart", "Data then Regression", "Press Ctrl+T", "Right-click data point, Add Trendline, then select Linear"], ans: "Right-click data point, Add Trendline, then select Linear", source: "p.27 – Example (Excel)" },
+          { q: "Multiple linear regression is used when the data contains ________ independent variable(s).", opts: ["Exactly one", "Only categorical", "No", "More than one"], ans: "More than one", source: "p.29 – Multiple Linear Regression" },
+          { q: "The hypothesis function for multiple linear regression is:", opts: ["h(x) = θ₀ + θ₁x", "h(x) = θ₀ · θ₁ · x₁ · x₂", "h(x) = (θ₀ + θ₁) / x", "h(x) = θ₀ + θ₁x₁ + θ₂x₂ + … + θₙxₙ"], ans: "h(x) = θ₀ + θ₁x₁ + θ₂x₂ + … + θₙxₙ", source: "p.31 – Multiple Linear Regression" },
+          { q: "In multiple linear regression, 'n' refers to the number of:", opts: ["Training examples", "Predicted values", "Errors", "Features"], ans: "Features", source: "p.30 – Multiple Linear Regression" },
+          { q: "In multiple linear regression, each training example x⁽ⁱ⁾ contains:", opts: ["A single input value", "Only the output value", "Multiple feature values (x₁, x₂, …, xₙ)", "Only the label"], ans: "Multiple feature values (x₁, x₂, …, xₙ)", source: "p.30 – Multiple Linear Regression" },
+          { q: "In gradient descent for multiple linear regression, θ values are updated:", opts: ["Once only", "Only when cost increases", "Randomly", "Repeatedly until convergence"], ans: "Repeatedly until convergence", source: "p.33 – Multiple Linear Regression" },
+          { q: "The parameter α (Alpha) in gradient descent is called the:", opts: ["Cost function", "Hypothesis", "Convergence threshold", "Learning rate"], ans: "Learning rate", source: "p.33 – Multiple Linear Regression" },
+          { q: "The general gradient descent update rule for θⱼ is:", opts: ["θⱼ = θⱼ + α · (1/m) · Σ(h(x) - y) · xⱼ", "θⱼ = θⱼ × α · (1/m) · Σ(h(x) - y) · xⱼ", "θⱼ = θⱼ - α · (1/m) · Σ(h(x) - y) · xⱼ", "θⱼ = θⱼ / α · (1/m) · Σ(h(x) - y) · xⱼ"], ans: "θⱼ = θⱼ - α · (1/m) · Σ(h(x) - y) · xⱼ", source: "p.34 – Multiple Linear Regression" },
+          { q: "In gradient descent notation, x₀ is defined as:", opts: ["x₀ = 0", "x₀ = α", "x₀ = m", "x₀ = 1"], ans: "x₀ = 1", source: "p.31 – Multiple Linear Regression" },
+          { q: "The normal equation used to compute θ directly in multiple linear regression is:", opts: ["θ = X · Y", "θ = X⁻¹ · Y", "θ = (XᵀX)⁻¹XᵀY", "θ = Xᵀ · Y⁻¹"], ans: "θ = (XᵀX)⁻¹XᵀY", source: "p.41 – Multiple Linear Regression" },
+          { q: "The normal equation gives the value of θ:", opts: ["Iteratively through many steps", "Only when cost function is maximized", "Directly without iterative updates", "Using clustering algorithms"], ans: "Directly without iterative updates", source: "p.41 – Multiple Linear Regression" },
+          { q: "In the normal equation, Xᵀ refers to:", opts: ["The inverse of matrix X", "The transpose of matrix X", "The square of matrix X", "The cost function of X"], ans: "The transpose of matrix X", source: "p.41 – Multiple Linear Regression" },
+          { q: "In the normal equation, the term (XᵀX)⁻¹ refers to:", opts: ["The transpose of XᵀX", "The square of XᵀX", "The inverse of XᵀX", "The cost function of XᵀX"], ans: "The inverse of XᵀX", source: "p.41 – Multiple Linear Regression" }
+        ];
+
+        // ==================== MID AI 2026 (10 Questions) ====================
+        const midAI2026Questions = [
+          { q: "Which of the following enables systems to learn from data, identify patterns, and make decisions or predictions without being explicitly programmed?", opts: ["Expert Systems", "Voice Understanding", "Machine Learning", "Images Processing"], ans: "Machine Learning", pdfId: 9, source: "Page 9" },
+          { q: "What is Artificial Intelligence?", opts: ["Artificial Intelligence is a field that aims to mine the data", "Artificial Intelligence is a field that aims to develop intelligent machines", "Artificial Intelligence is a field that aims to improve the security", "Artificial Intelligence is a field that aims to make humans more intelligent"], ans: "Artificial Intelligence is a field that aims to develop intelligent machines", pdfId: 2, source: "Page 2" },
+          { q: "The main goal of Artificial Intelligence is:", opts: ["To obtain information about scientific causes", "To solve artificial problems", "To explain different sorts of intelligence", "To solve real-world issues"], ans: "To solve real-world issues", pdfId: 5, source: "Page 5" },
+          { q: "Which of the following is concerned with understanding human speech, reassembling and recognizing sounds, then responding to them?", opts: ["Images Processing", "Natural Language Processing", "Expert Systems", "Voice Understanding"], ans: "Voice Understanding", pdfId: 3, source: "Page 3" },
+          { q: "................ seeks to understand natural languages such as English, Arabic and others in order to teach the computer directly commands in that language", opts: ["Expert Systems", "Voice Understanding", "Image and pattern Processing", "Natural Languages Processing"], ans: "Natural Languages Processing", pdfId: 4, source: "Page 4" },
+          { q: "Which of the following are programs that contain a huge amount of information owned by a human expert in a specific field of knowledge?", opts: ["Expert Systems", "Images Processing", "Neural Networks", "Machine Learning"], ans: "Expert Systems", pdfId: 1, source: "Page 1" },
+          { q: "By using Python Imaging Library (opencv), what is the correct code to read an image (D:\\aaa.jpg)?", opts: ["im = cv2.imopen('D:\\aaa.jpg')", "im = Image.read('D:\\aaa.jpg')", "im = cv2.imread('D:\\aaa.jpg')", "im = Image.open('D:\\aaa.jpg')"], ans: "im = cv2.imread('D:\\aaa.jpg')", pdfId: 7, source: "Page 7" },
+          { q: "Consider the code: im = Image.open('x.jpg'), which of the following codes is used to change the size of x image?", opts: ["im = resize(300, 300)", "resize.im(300, 300)", "resize(im, (300, 300))", "im = im.resize(300, 300)"], ans: "im = im.resize(300, 300)", pdfId: 10, source: "Page 10" },
+          { q: "Which of the following codes is used to draw a circle with a radius of 50?", opts: ["draw.ellipse((100, 150, 300, 200), fill=(255, 0, 0), outline=(0, 0, 0))", "draw.ellipse((100, 50, 300, 200), fill=(255, 0, 0), outline=(0, 0, 0))", "Otherwise", "draw.ellipse((100, 50, 200, 150), fill=(255, 0, 0), outline=(0, 0, 0))"], ans: "draw.ellipse((100, 50, 200, 150), fill=(255, 0, 0), outline=(0, 0, 0))", pdfId: 6, source: "Page 6" },
+          { q: "Which of the following codes is used to draw a right-angled triangle?", opts: ["draw.polygon((100, 100), (300, 100), (100, 250), fill=(255, 0, 0), outline=(0, 0, 0))", "Otherwise", "draw.polygon((100, 100), (300, 100), (250, 250), fill=(255, 0, 0), outline=(0, 0, 0))", "draw.polygon((100, 100), (300, 100), (150, 250), fill=(255, 0, 0), outline=(0, 0, 0))"], ans: "draw.polygon((100, 100), (300, 100), (100, 250), fill=(255, 0, 0), outline=(0, 0, 0))", pdfId: 8, source: "Page 8" }
+        ];
+
+        // ==================== FINAL BANK (32 Questions) ====================
+        // ==================== MID AI 2026 (2 Questions) ====================
+        const mid2Questions = [
+          { q: "What is Artificial Intelligence?", opts: ["Artificial Intelligence is a field that aims to make humans more intelligent.", "Artificial Intelligence is a field that aims to improve the security.", "Artificial Intelligence is a field that aims to develop intelligent machines.", "Artificial Intelligence is a field that aims to mine the data."], ans: "Artificial Intelligence is a field that aims to develop intelligent machines." },
+          { q: "Which of the following enable the computer to chat with people by answering specific questions?", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Natural Languages Processing" },
+          { q: "________ means providing the computer with optical sensors that can identify the person and forms in front of it.", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert System"], ans: "Image and pattern Processing" },
+          { q: "________ is providing a computer with the ability to understand human speech by receiving and interpreting voice sounds.", opts: ["Natural Languages Processing", "Image and pattern Processing", "Voice Understanding", "Expert Systems"], ans: "Voice Understanding" },
+          { q: "It is an electromechanical machine that receives commands from a computer to be able to move by means of motors, arm endings, and required to a number of useful actions.", opts: ["Voice Understanding", "Expert Systems", "Planning Robotics Activities", "Machine Learning"], ans: "Planning Robotics Activities" },
+          { q: "Which of the following enables systems to learn from data, identify patterns, and make decisions or predictions without being explicitly programmed?", opts: ["Neural Networks", "Expert Systems", "Planning Robotics Activities", "Machine Learning"], ans: "Machine Learning" },
+          { q: "It is an algorithm that allows the computer to learn by incorporating new data.", opts: ["Planning Robotics Activities", "Machine Learning", "Neural Networks", "Computer Games"], ans: "Neural Networks" },
+          { q: "Which of the following are areas of AI application?", opts: ["Knowledge Representation", "Neural Networks", "Sufficient Solutions", "Military Field"], ans: "Military Field" },
+          { q: 'If we use the code: im = Image.open("x.jpg") — Which code converts the image to grayscale?', opts: ['im.convert("gray")', 'im.convert("L")', 'convert(im, "L")', 'im.gray()'], ans: 'im.convert("L")' },
+          { q: "If we use the code: draw.rectangle((50, 50, 200, 150), fill=(0, 255, 0), outline=(0, 0, 0)) — What is the width and the height of the rectangle?", opts: ["50, 50", "100, 150", "150, 100", "200, 150"], ans: "150, 100" },
+        ];
+        const finalBankQuestions = [
+          { q: "It is a way used to represent the knowledge that a computer can understand and use this knowledge to solve the complex problems", opts: ["Knowledge Explanation", "Knowledge Representation", "Knowledge Acquisition", "Otherwise"], ans: "Knowledge Representation", pdfId: 1, source: "Final Bank" },
+          { q: "By Python programming, how to blur an image by using Simple blur technique", opts: ["im = image.open('xxx.jpg') im = image.filter(ImageFilter.BLUR)", "im = image.open('xxx.jpg') im = im.filter(BLUR.ImageFilter)", "im = image.open('xxx.jpg') im.filter(ImageFilter.BLUR)", "im = image.open('xxx.jpg') im = im.filter(ImageFilter.BLUR)"], ans: "im = image.open('xxx.jpg') im = im.filter(ImageFilter.BLUR)", pdfId: 22, source: "Final Bank" },
+          { q: "Consider the following code: draw.ellipse((100, 50, 400, 300), fill=(255, 0, 0), outline=(0, 0, 0)) And what is the length of the horizontal and vertical diameter", opts: ["400,300", "250,300", "300,250", "350,200"], ans: "300,250", pdfId: 23, source: "Final Bank" },
+          { q: "are programs that contain a huge amount of information owned by a human in a specific field", opts: ["Expert Systems", "Machine Learning", "Neural Networks", "Images Processing"], ans: "Expert Systems", pdfId: 27, source: "Final Bank" },
+          { q: "Which of the following AI applications provide the computer with optical sensors that can identify the persons and forms", opts: ["Expert Systems", "Machine Learning", "Neural Networks", "Image Processing"], ans: "Image Processing", pdfId: 28, source: "Final Bank" },
+          { q: "Which of the following is an attribute of Artificial Intelligence", opts: ["Knowledge representation", "Meta knowledge", "Dynamic knowledge", "All the above"], ans: "All the above", pdfId: 29, source: "Final Bank" },
+          { q: "The aims of AI is to make computers work with", opts: ["High speed", "Efficiently in data management", "High accuracy", "Otherwise"], ans: "Otherwise", pdfId: 65, source: "Final Bank" },
+          { q: "Which of the following of AI applications is true", opts: ["Database management system", "System Analysis and design", "Neural networks", "Otherwise"], ans: "Neural networks", pdfId: 66, source: "Final Bank" },
+          { q: "one of an attributes of AI systems uses of special structures to describe knowledge", opts: ["Knowledge representation", "Meta knowledge", "Dynamic knowledge", "All the above"], ans: "Knowledge representation", pdfId: 67, source: "Final Bank" },
+          { q: "It means providing the computer with optical sensors that can identify the persons and forms", opts: ["Expert Systems", "Machine Learning", "Neural Networks", "Image Processing"], ans: "Image Processing", pdfId: 68, source: "Final Bank" },
+          { q: "By using Python Imaging Library (PIL), what is the correct code to read an image (D:\\aaa.jpg)", opts: ["Image.open('D:\\aaa.jpg')", "Image.read('D:\\aaa.jpg')", "Image.open('D:\\\\aaa.jpg')", "D = image.open('D:\\aaa.jpg')"], ans: "Image.open('D:\\\\aaa.jpg')", pdfId: 73, source: "Final Bank" },
+          { q: "If you consider the following code and what is the length of the line", opts: ["100", "200", "300", "400"], ans: "300", pdfId: 74, isCode: true, codeContent: "draw.line((100, 200, 300, 400), fill=(0, 0, 0), width=10)", source: "Final Bank" },
+          { q: "AI aims is programming computers so that they can have the ability to", opts: ["Think", "Solve problems", "Make decisions", "All the above"], ans: "All the above", pdfId: 75, source: "Final Bank" },
+          { q: "It is a method to perform some operations on the form, in order to extract some useful information from it", opts: ["Expert Systems", "Machine Learning", "Neural Networks", "Image Processing"], ans: "Image Processing", pdfId: 76, source: "Final Bank" },
+          { q: "Which of the following of AI applications areas is true", opts: ["Networks Field", "Medical Field", "Military Field", "All the above"], ans: "All the above", pdfId: 77, source: "Final Bank" },
+          { q: "One of an attributes of AI systems is", opts: ["Knowledge representation", "Meta knowledge", "Dynamic knowledge", "All the above"], ans: "All the above", pdfId: 78, source: "Final Bank" },
+          { q: "It is considered one of the main components of expert systems", opts: ["Database Systems", "Information Systems", "Knowledge Base", "Knowledge Based Systems"], ans: "Knowledge Base", pdfId: 79, source: "Final Bank" },
+          { q: "It is awareness gained by experiences of facts, data, and situations", opts: ["Fact", "Rule", "Knowledge", "Information"], ans: "Knowledge", pdfId: 80, source: "Final Bank" },
+          { q: "What do the parameters (500,300) represent", opts: ["The length and width of the line", "The coordinates of the starting point of the line", "The coordinates of the starting and end point of the line", "Otherwise"], ans: "Otherwise", pdfId: 84, isCode: true, codeContent: "from PIL import Image, ImageDraw\nimg = Image.new('RGB', (500,300), (12,25,15))\ndraw = ImageDraw.Draw(img)\ndraw.line((200,100,300,200), fill = (0,0,0), width = 10)\nimg.show()", source: "Final Bank" },
+          { q: "In expert systems, the computer is provided with optical sensors that can identify people and suspects", opts: ["True", "False"], ans: "False", pdfId: 85, source: "Final Bank" },
+          { q: "The knowledge base is one of the main components of an expert systems", opts: ["True", "False"], ans: "True", pdfId: 86, source: "Final Bank" },
+          { q: "The knowledge is awareness gained by experiences of facts, data, and situations", opts: ["True", "False"], ans: "True", pdfId: 87, source: "Final Bank" },
+          { q: "To change the size of an image using resize() method of pillow, you use", opts: ["im = image.open('xxx.jpg') im.resize((300, 300))", "im = image.open('xxx.jpg') im = im.resize((300, 300))", "im = image.open('xxx.jpg') im = resize((300, 300))", "Otherwise"], ans: "Otherwise", pdfId: 89, source: "Final Bank" },
+          { q: "What do the parameters (500,300) represent", opts: ["The length and width of the line", "The coordinates of the starting point of the line", "The coordinates of the starting and end point of the line", "Otherwise"], ans: "Otherwise", pdfId: 90, isCode: true, codeContent: "from PIL import Image, ImageDraw\nimg = Image.new('RGB', (500, 300), (12, 25, 15))", source: "Final Bank" },
+          { q: "What is the length of the line", opts: ["100", "200", "300", "400"], ans: "300", pdfId: 91, isCode: true, codeContent: "draw.line((100, 100, 100, 400), fill=(0, 0, 0), width=10)", source: "Final Bank" },
+          { q: "Which of the following is not an application of artificial intelligence", opts: ["Natural Language Processing", "Computer Vision", "Digital Assistants", "Database Management System"], ans: "Database Management System", pdfId: 96, source: "Final Bank" },
+          { q: "Components of an expert system are", opts: ["Knowledge base", "User interface", "Inference engine", "All of the above"], ans: "All of the above", pdfId: 111, source: "Final Bank" },
+          { q: "Which of the following statements correctly define knowledge representation in AI", opts: ["It is the way in which facts and information are stored in the storage system of the agent", "It is the way in which we feed the knowledge in machine understandable form", "We modify the knowledge and convert it into the format which is acceptable by the machine", "All of the above"], ans: "All of the above", pdfId: 113, source: "Final Bank" },
+          { q: "Which of the following is a type of machine learning which models itself after the human brain", opts: ["Expert Systems", "Neural Networks", "Machine Learning", "Image Processing"], ans: "Neural Networks", pdfId: 1, source: "Final 2024" },
+          { q: "Which of the following is an attribute of AI systems", opts: ["Data representation", "Meta knowledge", "Static knowledge", "All the above"], ans: "Meta knowledge", pdfId: 3, source: "Final 2024" },
+          { q: "Consider the following code and what is the area of the triangle", opts: ["10", "30", "40", "50"], ans: "50", pdfId: 24, isCode: true, codeContent: "draw.polygon(((10, 10), (30, 10), (30, 5)), fill=(255, 0, 0), outline=(0, 0, 0))", source: "Final 2024" },
+          { q: "Which of the following is a component of a nerve cell", opts: ["Terminals", "Axons", "Kernel", "All the above"], ans: "Axons", pdfId: 25, source: "Final 2024" },
+          { q: "The output in the artificial cell corresponds to the ...... in the biological cell", opts: ["Nucleus", "Axons", "Nerve endings", "Otherwise"], ans: "Axons", pdfId: 26, source: "Final 2024" },
+          { q: "The input in the artificial cell corresponds to the ...... in the biological cell", opts: ["Nucleus", "Axons", "Nerve endings", "Otherwise"], ans: "Otherwise", pdfId: 27, source: "Final 2024" },
+          { q: "Which of the following applications can neural networks be used for", opts: ["Pattern Representation", "Image Segmentation", "Sound Storing", "Data Classification"], ans: "Data Classification", pdfId: 28, source: "Final 2024" },
+          { q: "How many methods of learning neural network", opts: ["One", "Two", "Three", "More than two"], ans: "Two", pdfId: 29, source: "Final 2024" },
+          { q: "How many steps need to be implemented in the learning stage", opts: ["One", "Two", "Three", "More than two"], ans: "Three", pdfId: 30, source: "Final 2024" }
+        ];
+
+        const questionModels = {
+          ch1: chapter1Questions,
+          ch2_4: chapters4and5Questions,
+          ch5: chapter5Questions,
+          ch6: chapter6Questions,
+          mid2026: midAI2026Questions,
+          mid2: mid2Questions,
+          finalBank: finalBankQuestions
+        };
+
+        function cleanOptions(opts) {
+          return opts.map(opt => {
+            let cleaned = opt;
+            cleaned = cleaned.replace(/^[A-D]\.\s*/, '');
+            cleaned = cleaned.replace(/^[A-D]\)\s*/, '');
+            cleaned = cleaned.replace(/^\d+\.\s*/, '');
+            return cleaned;
+          });
+        }
+
+        function shuffleQuestions(arr) {
+          const shuffled = [...arr];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          return shuffled.map((q) => {
+            let rawOpts = [...q.opts];
+            const cleanedOpts = cleanOptions(rawOpts);
+            const correctAnswerText = q.ans;
+            let cleanedCorrectAnswer = correctAnswerText;
+            cleanedCorrectAnswer = cleanedCorrectAnswer.replace(/^[A-D]\.\s*/, '');
+            cleanedCorrectAnswer = cleanedCorrectAnswer.replace(/^[A-D]\)\s*/, '');
+            
+            const idxMap = [...Array(cleanedOpts.length).keys()];
+            for (let i = idxMap.length - 1; i > 0; i--) {
+              const r = Math.floor(Math.random() * (i + 1));
+              [idxMap[i], idxMap[r]] = [idxMap[r], idxMap[i]];
+            }
+            const newOpts = idxMap.map((i) => cleanedOpts[i]);
+            const newCorrect = newOpts.indexOf(cleanedCorrectAnswer);
+            return {
+              question: q.q,
+              options: newOpts,
+              correctAnswer: newCorrect,
+              correctAnswerText: cleanedCorrectAnswer,
+              pdfId: q.pdfId,
+              isCode: q.isCode || false,
+              codeContent: q.codeContent || null,
+              isDiff: q.isDiff || false,
+              diffContent: q.diffContent || null,
+              source: q.source || ""
+            };
+          });
+        }
+
+        let currentModel = "ch1",
+          shuffledQuestions = [],
+          userAnswers = [],
+          questionChecked = [],
+          questionResults = [],
+          currentIndex = 0,
+          autoCheck = false;
+
+        const totalSpan = document.getElementById("total-questions"),
+          currentSpan = document.getElementById("current-question"),
+          qNumberSpan = document.getElementById("q-number"),
+          questionTextDiv = document.getElementById("question-text"),
+          optionsContainer = document.getElementById("options-container"),
+          checkBtn = document.getElementById("check-answer-btn"),
+          feedbackDiv = document.getElementById("feedback-container"),
+          feedbackMessage = document.getElementById("feedback-message"),
+          feedbackPdfId = document.getElementById("feedback-pdf-id"),
+          feedbackSource = document.getElementById("feedback-source"),
+          prevBtn = document.getElementById("prev-btn"),
+          nextBtn = document.getElementById("next-btn"),
+          submitBtn = document.getElementById("submit-btn"),
+          restartBtn = document.getElementById("restart-btn"),
+          quizContainer = document.getElementById("quiz-container"),
+          resultsDiv = document.getElementById("results"),
+          scoreSpan = document.getElementById("score-value"),
+          totalScoreSpan = document.getElementById("total-score"),
+          incorrectContainer = document.getElementById("incorrect-answers"),
+          progressDiv = document.getElementById("progress-indicator"),
+          autoToggle = document.getElementById("auto-check-toggle"),
+          autoStatus = document.getElementById("auto-check-status"),
+          questionContainerDiv = document.querySelector(".question-container"),
+          copyBtn = document.getElementById("copy-question-btn");
+
+        function escapeHtml(str) {
+          if (!str) return '';
+          return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+          });
+        }
+
+        function formatQuestionWithCode(q) {
+          let text = escapeHtml(q.question);
+          if (q.isCode && q.codeContent) {
+            text += '<div class="code-box"><pre>' + escapeHtml(q.codeContent) + '</pre></div>';
+          }
+          if (q.isDiff && q.diffContent) {
+            text += '<div class="diff-box"><pre>' + escapeHtml(q.diffContent) + '</pre></div>';
+          }
+          return text;
+        }
+
+        function updateProgressDots() {
+          const dots = progressDiv.children;
+          for (let i = 0; i < dots.length; i++) {
+            dots[i].classList.remove(
+              "current",
+              "answered",
+              "checked",
+              "correct-answer",
+              "wrong-answer"
+            );
+            if (i === currentIndex) dots[i].classList.add("current");
+            if (userAnswers[i] !== null) dots[i].classList.add("answered");
+            if (questionChecked[i]) {
+              dots[i].classList.add("checked");
+              if (questionResults[i] === true) dots[i].classList.add("correct-answer");
+              else if (questionResults[i] === false) dots[i].classList.add("wrong-answer");
+            }
+          }
+        }
+
+        function createProgress() {
+          progressDiv.innerHTML = "";
+          for (let i = 0; i < shuffledQuestions.length; i++) {
+            const dot = document.createElement("div");
+            dot.className = "progress-dot";
+            dot.addEventListener("click", () => {
+              currentIndex = i;
+              showQuestion();
+            });
+            progressDiv.appendChild(dot);
+          }
+          updateProgressDots();
+        }
+
+        function showQuestion() {
+          const q = shuffledQuestions[currentIndex];
+          qNumberSpan.textContent = currentIndex + 1;
+          currentSpan.textContent = currentIndex + 1;
+          questionTextDiv.innerHTML = formatQuestionWithCode(q);
+          
+          questionContainerDiv.classList.remove("correct", "incorrect");
+          if (questionChecked[currentIndex]) {
+            if (questionResults[currentIndex] === true) questionContainerDiv.classList.add("correct");
+            else if (questionResults[currentIndex] === false) questionContainerDiv.classList.add("incorrect");
+          }
+
+          optionsContainer.innerHTML = "";
+          q.options.forEach((opt, idx) => {
+            const optDiv = document.createElement("div");
+            optDiv.className = "option";
+            if (userAnswers[currentIndex] === idx) optDiv.classList.add("selected");
+            if (questionChecked[currentIndex]) {
+              if (idx === q.correctAnswer) optDiv.classList.add("correct");
+              if (userAnswers[currentIndex] === idx && userAnswers[currentIndex] !== q.correctAnswer)
+                optDiv.classList.add("incorrect");
+            }
+            optDiv.innerHTML = `<div class="option-number">${idx + 1}</div><div class="option-text">${escapeHtml(opt)}</div>`;
+            if (!questionChecked[currentIndex])
+              optDiv.addEventListener("click", () => selectOption(idx));
+            optionsContainer.appendChild(optDiv);
+          });
+
+          checkBtn.disabled = userAnswers[currentIndex] === null;
+          checkBtn.textContent = questionChecked[currentIndex] ? "✓ Already Checked" : "✓ Check Answer";
+
+          if (questionChecked[currentIndex]) {
+            feedbackDiv.style.display = "block";
+            const isCor = questionResults[currentIndex];
+            feedbackDiv.className = `feedback-container ${isCor ? "feedback-correct" : "feedback-incorrect"}`;
+            if (isCor) {
+              feedbackMessage.innerHTML = "✅ Correct! Well done.";
+            } else {
+              feedbackMessage.innerHTML = `❌ Incorrect. The correct answer is: ${escapeHtml(q.options[q.correctAnswer])}`;
+            }
+            feedbackPdfId.innerHTML = `📄 PDF Question #${q.pdfId}`;
+            if (q.source && q.source !== "") {
+              feedbackSource.innerHTML = `📖 Source: ${escapeHtml(q.source)}`;
+            } else {
+              feedbackSource.innerHTML = "";
+            }
+          } else {
+            feedbackDiv.style.display = "none";
+          }
+
+          prevBtn.disabled = currentIndex === 0;
+          nextBtn.disabled = currentIndex === shuffledQuestions.length - 1;
+
+          copyBtn.classList.remove("copied");
+          copyBtn.innerHTML = "📋 Copy";
+          updateProgressDots();
+          
+          preventCodeBoxSwipePropagation();
+        }
+
+        function selectOption(idx) {
+          if (questionChecked[currentIndex]) return;
+          userAnswers[currentIndex] = idx;
+          showQuestion();
+          if (autoCheck) checkAnswer();
+        }
+
+        function checkAnswer() {
+          if (userAnswers[currentIndex] === null) return;
+          const q = shuffledQuestions[currentIndex];
+          const isCorrect = userAnswers[currentIndex] === q.correctAnswer;
+          questionChecked[currentIndex] = true;
+          questionResults[currentIndex] = isCorrect;
+          showQuestion();
+          updateProgressDots();
+        }
+
+        function copyCurrentQuestion() {
+          const q = shuffledQuestions[currentIndex];
+          const qNum = currentIndex + 1;
+          let copyText = `Question ${qNum} (PDF #${q.pdfId})\n`;
+          if (q.source && q.source !== "") {
+            copyText += `Source: ${q.source}\n`;
+          }
+          copyText += `\n${q.question}\n\n`;
+          if (q.isCode && q.codeContent) {
+            copyText += `Code:\n${q.codeContent}\n\n`;
+          }
+          if (q.isDiff && q.diffContent) {
+            copyText += `Diff:\n${q.diffContent}\n\n`;
+          }
+          copyText += `Options:\n`;
+          q.options.forEach((opt, idx) => {
+            copyText += `${idx + 1}. ${opt}\n`;
+          });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(() => showCopySuccess()).catch(() => fallbackCopy(copyText));
+          } else {
+            fallbackCopy(copyText);
+          }
+        }
+
+        function fallbackCopy(text) {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          textarea.style.top = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            document.execCommand("copy");
+            showCopySuccess();
+          } catch (err) {
+            alert("Unable to copy. Please try again.");
+          }
+          document.body.removeChild(textarea);
+        }
+
+        function showCopySuccess() {
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = "✅ Copied!";
+          setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = "📋 Copy";
+          }, 2000);
+        }
+
+        function submitQuiz() {
+          let score = 0;
+          const incorrectList = [];
+          shuffledQuestions.forEach((q, idx) => {
+            const isCor = userAnswers[idx] === q.correctAnswer;
+            if (isCor) score++;
+            else {
+              incorrectList.push({
+                question: q.question,
+                pdfId: q.pdfId,
+                source: q.source,
+                userAnswer: userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "Not answered",
+                correctAnswer: q.options[q.correctAnswer],
+              });
+            }
+          });
+          scoreSpan.textContent = score;
+          totalScoreSpan.textContent = shuffledQuestions.length;
+          incorrectContainer.innerHTML = "";
+          if (incorrectList.length > 0) {
+            incorrectList.forEach((item) => {
+              const div = document.createElement("div");
+              div.className = "incorrect-item";
+              let sourceHtml = item.source ? `<div style="font-size:0.7rem;color:#888;margin-bottom:5px;">📖 ${escapeHtml(item.source)}</div>` : "";
+              div.innerHTML = `<div class="question-review">📌 PDF Q#${item.pdfId}: ${escapeHtml(item.question)}</div>${sourceHtml}<div class="your-answer">❌ Your answer: ${escapeHtml(item.userAnswer)}</div><div class="correct-answer">✅ Correct answer: ${escapeHtml(item.correctAnswer)}</div>`;
+              incorrectContainer.appendChild(div);
+            });
+          } else {
+            incorrectContainer.innerHTML = '<p style="text-align:center;color:var(--success);font-weight:600;">🎉 Perfect! You answered all questions correctly.</p>';
+          }
+          quizContainer.style.display = "none";
+          resultsDiv.style.display = "block";
+        }
+
+        function restart(modelId) {
+          currentModel = modelId;
+          shuffledQuestions = shuffleQuestions(questionModels[currentModel]);
+          userAnswers = new Array(shuffledQuestions.length).fill(null);
+          questionChecked = new Array(shuffledQuestions.length).fill(false);
+          questionResults = new Array(shuffledQuestions.length).fill(null);
+          currentIndex = 0;
+          totalSpan.textContent = shuffledQuestions.length;
+          currentSpan.textContent = "1";
+          createProgress();
+          showQuestion();
+          quizContainer.style.display = "block";
+          resultsDiv.style.display = "none";
+          document.querySelectorAll(".model-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.model === currentModel);
+          });
+        }
+
+        prevBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; showQuestion(); } });
+        nextBtn.addEventListener("click", () => { if (currentIndex < shuffledQuestions.length - 1) { currentIndex++; showQuestion(); } });
+        submitBtn.addEventListener("click", submitQuiz);
+        restartBtn.addEventListener("click", () => restart(currentModel));
+        checkBtn.addEventListener("click", checkAnswer);
+        copyBtn.addEventListener("click", copyCurrentQuestion);
+        autoToggle.addEventListener("change", () => {
+          autoCheck = autoToggle.checked;
+          autoStatus.textContent = autoCheck ? "ON" : "OFF";
+          if (autoCheck && userAnswers[currentIndex] !== null && !questionChecked[currentIndex]) checkAnswer();
+        });
+        document.querySelectorAll(".model-btn").forEach((btn) => {
+          btn.addEventListener("click", () => restart(btn.dataset.model));
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" && currentIndex < shuffledQuestions.length - 1) { currentIndex++; showQuestion(); }
+          if (e.key === "ArrowLeft" && currentIndex > 0) { currentIndex--; showQuestion(); }
+          if (e.key >= "1" && e.key <= "4") { const idx = parseInt(e.key) - 1; if (optionsContainer.children[idx]) selectOption(idx); }
+          if ((e.key === "c" || e.key === "C" || e.key === "ؤ") && !checkBtn.disabled) checkAnswer();
+          if (e.key === "Enter") submitQuiz();
+        });
+
+        function preventCodeBoxSwipePropagation() {
+          const codeBoxes = questionTextDiv.querySelectorAll('.code-box, .diff-box');
+          
+          codeBoxes.forEach(box => {
+            if (box.dataset.swipeBlocked === 'true') return;
+            box.dataset.swipeBlocked = 'true';
+            
+            box.addEventListener('touchstart', (e) => {
+              e.stopPropagation();
+            });
+            
+            box.addEventListener('touchmove', (e) => {
+              e.stopPropagation();
+            });
+            
+            box.addEventListener('touchend', (e) => {
+              e.stopPropagation();
+            });
+          });
+        }
+
+        function handleSwipe(element, callback) {
+          let startX, startY;
+          const minSwipeDistance = 50, maxVerticalDistance = 100;
+          element.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+          element.addEventListener("touchend", (e) => {
+            if (!startX || !startY) return;
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const diffX = Math.abs(endX - startX), diffY = Math.abs(endY - startY);
+            if (diffX > minSwipeDistance && diffY < maxVerticalDistance) {
+              if (endX < startX) callback("left");
+              else callback("right");
+            }
+            startX = null; startY = null;
+          }, { passive: true });
+        }
+        handleSwipe(questionContainerDiv, (direction) => {
+          if (direction === "left" && currentIndex < shuffledQuestions.length - 1) { currentIndex++; showQuestion(); }
+          else if (direction === "right" && currentIndex > 0) { currentIndex--; showQuestion(); }
+        });
+
+        restart("ch1");
+      })();
+    </script>
+  </body>
+</html>
